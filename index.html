@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" data-look="grunge">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitchell's Wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Bagel+Fat+One&family=Nunito:wght@600;800&family=Syne:wght@700;800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a phone-sized story. Three looks (grunge, sticker, dusk) share one layout and swap tokens.
+   Grunge is the default: dark washed-out colours, photocopy grain, label-maker tape, paper cards. */
+:root {
+  /* grunge / losercore (default) */
+  --page: #0d0c0b; --frame: #000;
+  --text: #efe9dc; --line: #14110e; --shadow: #080706;
+  --card: #d9d3c3; --card-ink: #1c1a17;
+  --tone-pink: #7d4a4f; --tone-butter: #756a3f; --tone-lilac: #5b5873;
+  --tone-mint: #4f6659; --tone-sky: #4d6275; --tone-peach: #82543d;
+  --a1: #c9b97a; --a2: #c99090; --a3: #a3b9a7; --a4: #97aec1; --a5: #aca5c7; --accent-ink: #1c1a17;
+  --btn: #d9d3c3; --btn2: #a3b9a7;
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --body: "Courier Prime", "Courier New", monospace;
+  --case: uppercase; --dw: 400; --bodyw: 400; --track: .01em;
+  --h1: 56px; --h2: 36px; --big: clamp(80px, 28vw, 132px); --fs: 16px;
+  --bw: 2px; --r-card: 2px; --r-btn: 2px; --r-pill: 2px; --r-round: 2px;
+  --sh: 4px 4px 0 var(--shadow); --sh-sm: 3px 3px 0 var(--shadow);
+  --sh-hover: 5px 5px 0 var(--shadow); --sh-active: 1px 1px 0 var(--shadow);
+  --tone: var(--tone-pink);
+  color-scheme: dark;
+}
+:root[data-look="sticker"] {
+  --page: #f3e9ff; --frame: #2a1740;
+  --text: #2a1740; --line: #2a1740; --shadow: #2a1740;
+  --card: #fffdf7; --card-ink: #2a1740;
+  --tone-pink: #ffb3d9; --tone-butter: #ffe38a; --tone-lilac: #cdb8ff;
+  --tone-mint: #a9ebcb; --tone-sky: #a8d8ff; --tone-peach: #ffc9a3;
+  --a1: #ffe38a; --a2: #ffb3d9; --a3: #a9ebcb; --a4: #a8d8ff; --a5: #cdb8ff; --accent-ink: #2a1740;
+  --btn: #ffe38a; --btn2: #a9ebcb;
+  --display: "Bagel Fat One", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --body: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --case: none; --dw: 400; --bodyw: 600; --track: 0;
+  --h1: 44px; --h2: 32px; --big: clamp(56px, 19vw, 84px); --fs: 17px;
+  --bw: 3px; --r-card: 22px; --r-btn: 16px; --r-pill: 99px; --r-round: 50%;
+  --sh: 5px 5px 0 var(--shadow); --sh-sm: 3px 3px 0 var(--shadow);
+  --sh-hover: 6px 6px 0 var(--shadow); --sh-active: 1px 1px 0 var(--shadow);
+  color-scheme: light;
+}
+:root[data-look="dusk"] {
+  --page: #08070f; --frame: #3a3560;
+  --text: #ece8ff; --line: rgba(236, 232, 255, .3); --shadow: rgba(0, 0, 0, .45);
+  --card: #1d1a30; --card-ink: #ece8ff;
+  --tone-pink: #3b2142; --tone-butter: #3d3320; --tone-lilac: #2a2452;
+  --tone-mint: #1c3a3a; --tone-sky: #1c2f4a; --tone-peach: #43281f;
+  --a1: #ffb86b; --a2: #ff7eb6; --a3: #5ee0c4; --a4: #6cb8ff; --a5: #b9a2ff; --accent-ink: #14111f;
+  --btn: #b9a2ff; --btn2: #5ee0c4;
+  --display: "Syne", "Trebuchet MS", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, sans-serif;
+  --case: none; --dw: 800; --bodyw: 400; --track: -.01em;
+  --h1: 42px; --h2: 30px; --big: clamp(60px, 20vw, 92px); --fs: 17px;
+  --bw: 1.5px; --r-card: 18px; --r-btn: 14px; --r-pill: 99px; --r-round: 50%;
+  --sh: 0 10px 26px rgba(0, 0, 0, .4); --sh-sm: 0 4px 12px rgba(0, 0, 0, .4);
+  --sh-hover: 0 8px 18px rgba(0, 0, 0, .45); --sh-active: none;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--body);
+  font-weight: var(--bodyw);
+  font-size: var(--fs);
+  line-height: 1.45;
+  display: flex;
+  justify-content: center;
+}
+#app {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  max-height: 880px;
+  align-self: center;
+  background: var(--tone);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background-color .35s ease;
+}
+@media (min-width: 520px) {
+  #app { border: var(--bw) solid var(--frame); border-radius: calc(var(--r-card) + 12px); box-shadow: 8px 8px 0 var(--shadow); height: min(100%, 820px); }
+}
+#app[data-tone="pink"] { --tone: var(--tone-pink); }
+#app[data-tone="lilac"] { --tone: var(--tone-lilac); }
+#app[data-tone="mint"] { --tone: var(--tone-mint); }
+#app[data-tone="butter"] { --tone: var(--tone-butter); }
+#app[data-tone="sky"] { --tone: var(--tone-sky); }
+#app[data-tone="peach"] { --tone: var(--tone-peach); }
+
+/* grunge texture: grain + vignette over everything, never blocks taps */
+:root[data-look="grunge"] #app::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .5;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .5) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 .95  0 0 0 .55 -.12'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* theme picker */
+#looks { display: flex; gap: 6px; align-items: center; padding: 10px 16px 0; z-index: 6; position: relative; }
+#looks span { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin-right: 2px; }
+.chip {
+  appearance: none; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+  color: var(--text); background: transparent;
+  border: 1.5px solid var(--text); border-radius: var(--r-pill); padding: 3px 10px;
+}
+.chip[aria-pressed="true"] { background: var(--card); color: var(--card-ink); border-color: var(--card); }
+
+/* progress */
+#progress { display: flex; gap: 5px; padding: 10px 16px 0; z-index: 3; }
+#progress i { flex: 1; height: 6px; border-radius: var(--r-pill); border: 1.5px solid var(--text); background: transparent; }
+#progress i.done { background: var(--text); }
+#progress i.now { background: var(--card); }
+
+#stage { position: relative; flex: 1; min-height: 0; display: flex; }
+.slide { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 20px 22px; overflow-y: auto; animation: pop .4s cubic-bezier(.2,1.2,.4,1); }
+@keyframes pop { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.kicker { font-family: var(--body); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
+:root[data-look="grunge"] .kicker { align-self: flex-start; background: var(--card); color: var(--card-ink); padding: 2px 9px; transform: rotate(-1.5deg); }
+:root[data-look="sticker"] .kicker { font-family: var(--display); font-weight: 400; font-size: 15px; letter-spacing: .04em; }
+h1, h2 { font-family: var(--display); font-weight: var(--dw); text-transform: var(--case); letter-spacing: var(--track); margin: 0; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+:root[data-look="grunge"] h1, :root[data-look="grunge"] h2 { text-shadow: 2px 2px 0 rgba(0, 0, 0, .55); }
+.card h2 { text-shadow: none; }
+p { margin: 0; text-wrap: pretty; }
+.big { font-family: var(--display); font-weight: var(--dw); font-size: var(--big); line-height: 1; margin: 0; font-variant-numeric: tabular-nums; }
+:root[data-look="grunge"] .big { text-shadow: 3px 3px 0 rgba(0, 0, 0, .55); }
+
+.card { position: relative; background: var(--card); color: var(--card-ink); border: var(--bw) solid var(--line); border-radius: var(--r-card); box-shadow: var(--sh); padding: 16px 18px; }
+:root[data-look="grunge"] .card::before { content: ""; position: absolute; top: -13px; left: 50%; width: 76px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgba(226, 214, 170, .8); border: 1px solid rgba(0, 0, 0, .18); }
+.tilt-l { transform: rotate(-1.6deg); }
+.tilt-r { transform: rotate(1.6deg); }
+
+/* controls */
+.btn {
+  appearance: none; cursor: pointer; text-decoration: none; text-align: center;
+  font-family: var(--display); font-weight: var(--dw); text-transform: var(--case); letter-spacing: .03em;
+  font-size: 19px; color: var(--accent-ink);
+  background: var(--btn); border: var(--bw) solid var(--line); border-radius: var(--r-btn);
+  box-shadow: var(--sh); padding: 11px 18px;
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: var(--sh-hover); }
+.btn:active { transform: translate(3px, 3px); box-shadow: var(--sh-active); }
+.btn.small { font-size: 15px; padding: 7px 12px; box-shadow: var(--sh-sm); }
+.btn.green { background: var(--btn2); }
+.btn.white { background: var(--card); color: var(--card-ink); }
+:focus-visible { outline: 2px dashed var(--text); outline-offset: 3px; }
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.field input {
+  font: inherit; font-weight: 700; font-size: 20px; color: var(--card-ink);
+  background: var(--card); border: var(--bw) solid var(--line); border-radius: var(--r-btn); padding: 12px 14px;
+  box-shadow: var(--sh);
+}
+.field input::placeholder { color: #75706a; opacity: 1; }
+:root[data-look="dusk"] .field input::placeholder { color: #9d96c4; }
+.hint { min-height: 1.4em; font-size: 14px; font-weight: 700; }
+
+/* nav row */
+#nav { display: flex; justify-content: space-between; align-items: center; padding: 0 18px 16px; z-index: 6; position: relative; }
+#nav[hidden] { display: none; }
+#nav span { font-size: 14px; font-weight: 700; }
+
+/* lists */
+.songs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.song { display: flex; align-items: center; gap: 12px; background: var(--card); color: var(--card-ink); border: var(--bw) solid var(--line); border-radius: var(--r-card); padding: 10px 12px; box-shadow: var(--sh); }
+:root[data-look="grunge"] .song:nth-child(odd) { transform: rotate(-.5deg); }
+:root[data-look="grunge"] .song:nth-child(even) { transform: rotate(.5deg); }
+.song .rank { font-family: var(--display); font-weight: var(--dw); font-size: 24px; width: 36px; height: 36px; flex: none; display: grid; place-items: center; color: var(--accent-ink); background: var(--a1); border: var(--bw) solid var(--line); border-radius: var(--r-round); line-height: 1; }
+.song:nth-child(2) .rank { background: var(--a2); }
+.song:nth-child(3) .rank { background: var(--a3); }
+.song:nth-child(4) .rank { background: var(--a4); }
+.song:nth-child(5) .rank { background: var(--a5); }
+.song .meta { flex: 1; min-width: 0; }
+.song .title { font-weight: 700; overflow-wrap: anywhere; line-height: 1.2; }
+.song .artist { font-size: 14px; opacity: .8; overflow-wrap: anywhere; }
+.song .plays { font-size: 13px; font-weight: 700; white-space: nowrap; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { font-family: var(--display); font-weight: var(--dw); text-transform: var(--case); letter-spacing: .02em; font-size: 17px; color: var(--accent-ink); background: var(--a1); border: var(--bw) solid var(--line); border-radius: var(--r-pill); padding: 4px 14px; box-shadow: var(--sh-sm); }
+.pill:nth-child(5n+2) { background: var(--a2); }
+.pill:nth-child(5n+3) { background: var(--a3); }
+.pill:nth-child(5n+4) { background: var(--a4); }
+.pill:nth-child(5n) { background: var(--a5); }
+
+.avatar { width: 120px; height: 120px; border-radius: var(--r-round); border: var(--bw) solid var(--line); background: var(--a1); color: var(--accent-ink); box-shadow: var(--sh); display: grid; place-items: center; font-family: var(--display); font-weight: var(--dw); font-size: 52px; }
+:root[data-look="grunge"] .avatar { filter: grayscale(.5) contrast(1.1); transform: rotate(-2deg); }
+.meter { height: 26px; border: var(--bw) solid var(--line); border-radius: var(--r-pill); background: var(--card); overflow: hidden; }
+.meter b { display: block; height: 100%; background: var(--a2); width: 0; transition: width 1s cubic-bezier(.2,1.1,.4,1) .2s; }
+
+.sample-tag { position: absolute; top: 6px; right: 12px; z-index: 4; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: var(--card); color: var(--card-ink); border: 1.5px solid var(--line); border-radius: var(--r-pill); padding: 2px 10px; transform: rotate(3deg); }
+
+/* stickers only belong to the sticker look */
+.sticker { display: none; position: absolute; pointer-events: none; width: 54px; height: 54px; z-index: 0; animation: bob 4s ease-in-out infinite; }
+:root[data-look="sticker"] .sticker { display: block; }
+.sticker svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.sticker.s1 { top: 6px; right: 14px; }
+.sticker.s2 { bottom: 10px; left: 10px; width: 44px; height: 44px; animation-delay: -1.3s; }
+.sticker.s3 { bottom: 70px; right: 8px; width: 38px; height: 38px; animation-delay: -2.4s; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
+.slide > * { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .sticker { animation: none; }
+  .meter b, #app, .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="app" data-tone="pink" aria-live="polite">
+  <div id="looks" role="group" aria-label="Theme"></div>
+  <div id="progress" aria-hidden="true"></div>
+  <div id="stage"></div>
+  <div id="nav" hidden>
+    <button class="btn small white" id="back" type="button">&larr; Back</button>
+    <span id="count"></span>
+    <button class="btn small" id="next" type="button">Next &rarr;</button>
+  </div>
+</main>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK: it is the only part that holds Mitchell's data.
+   Set isSample to false once the real numbers are in.
+   defaultTheme: "grunge", "sticker" or "dusk".
+   ============================================================ */
+const WRAPPED = {
+  isSample: true,
+  defaultTheme: "grunge",
+  owner: "Mitchell",
+  year: 2026,
+  minutes: 48210,
+  topArtist: { name: "Burna Boy", plays: 1204 },
+  songs: [
+    { title: "Last Last", artist: "Burna Boy", plays: 212 },
+    { title: "Calm Down", artist: "Rema", plays: 187 },
+    { title: "Essence", artist: "Wizkid", plays: 164 },
+    { title: "Love Nwantiti", artist: "CKay", plays: 151 },
+    { title: "Soweto", artist: "Victony", plays: 139 }
+  ],
+  genres: ["Afrobeats", "Alté", "R&B", "Amapiano", "Gospel"],
+  personality: { name: "The Night Owl", blurb: "Most of the listening happens after 10pm, alone, on headphones." },
+  funFact: "The number one song got played on 212 different days."
+};
+
+/* ---------- helpers ---------- */
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    if (k === "class") n.className = attrs[k];
+    else if (k === "text") n.textContent = attrs[k];
+    else n.setAttribute(k, attrs[k]);
+  }
+  for (const kid of kids) if (kid != null) n.append(kid);
+  return n;
+}
+const fmt = n => n.toLocaleString("en-US");
+const spotifyLink = s => "https://open.spotify.com/search/" + encodeURIComponent(s.title + " " + s.artist);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const SHAPES = {
+  star: '<svg viewBox="0 0 50 50"><path d="M25 3l6.5 14.7 16 1.6-12 10.8 3.5 15.7L25 37.5 11 45.8l3.5-15.7-12-10.8 16-1.6z" fill="#ffe38a" stroke="#2a1740" stroke-width="3" stroke-linejoin="round"/></svg>',
+  heart: '<svg viewBox="0 0 50 50"><path d="M25 44C8 32 4 22 4 15a10.5 10.5 0 0 1 21-3 10.5 10.5 0 0 1 21 3c0 7-4 17-21 29z" fill="#ff8fc5" stroke="#2a1740" stroke-width="3" stroke-linejoin="round"/></svg>',
+  note: '<svg viewBox="0 0 50 50"><path d="M19 38V10l22-5v28" fill="none" stroke="#2a1740" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="13" cy="39" rx="7" ry="5.5" fill="#a9ebcb" stroke="#2a1740" stroke-width="3"/><ellipse cx="35" cy="34" rx="7" ry="5.5" fill="#a9ebcb" stroke="#2a1740" stroke-width="3"/></svg>',
+  cloud: '<svg viewBox="0 0 50 50"><path d="M14 38a9 9 0 0 1-1-17.9A12 12 0 0 1 36 17a10 10 0 0 1 1 21z" fill="#a8d8ff" stroke="#2a1740" stroke-width="3" stroke-linejoin="round"/></svg>'
+};
+function stickers(a, b, c) {
+  const wrap = document.createDocumentFragment();
+  [["s1", a], ["s2", b], ["s3", c]].forEach(([cls, shape]) => {
+    const s = el("div", { class: "sticker " + cls, "aria-hidden": "true" });
+    s.innerHTML = SHAPES[shape];
+    wrap.append(s);
+  });
+  return wrap;
+}
+function initials(name) {
+  return name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+}
+function hash(str) {
+  let h = 0;
+  for (const ch of str.toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h;
+}
+
+/* ---------- state ---------- */
+let idx = 0;
+let visitor = "";
+
+/* ---------- slides ---------- */
+function welcome() {
+  const input = el("input", { id: "name", type: "text", autocomplete: "given-name", maxlength: "24", placeholder: "Your name", "aria-describedby": "hint" });
+  const hint = el("p", { class: "hint", id: "hint" });
+  const form = el("form", { class: "field", novalidate: "" },
+    el("label", { for: "name", text: "Name" }), input, hint,
+    el("button", { class: "btn", type: "submit", text: "Enter" }));
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const v = input.value.trim();
+    if (!v) { hint.textContent = "Name's required. It's the only thing I'm asking."; input.focus(); return; }
+    visitor = v;
+    go(1);
+  });
+  return el("section", { class: "slide" },
+    stickers("star", "heart", "note"),
+    el("p", { class: "kicker", text: WRAPPED.owner + " / wrapped " + WRAPPED.year }),
+    el("h1", { text: "I listened to a lot of music this year. You can look." }),
+    el("p", { text: "Put your name in and click through. At the end, take whatever songs you want." }),
+    form);
+}
+
+function hello() {
+  return el("section", { class: "slide" },
+    stickers("heart", "star", "cloud"),
+    el("p", { class: "kicker", text: "Hi, " + visitor }),
+    el("h1", { text: "Here's my " + WRAPPED.year }),
+    el("div", { class: "card tilt-l" }, el("p", { text: "Tap the right side of the screen to go forward, the left to go back. It's not long." })));
+}
+
+function minutes() {
+  const n = el("p", { class: "big", text: fmt(WRAPPED.minutes) });
+  const days = (WRAPPED.minutes / 1440).toFixed(1);
+  if (!reduceMotion) {
+    const start = performance.now(), dur = 1300;
+    const tick = t => {
+      const p = Math.min(1, (t - start) / dur);
+      n.textContent = fmt(Math.round(WRAPPED.minutes * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  return el("section", { class: "slide" },
+    stickers("note", "cloud", "star"),
+    el("p", { class: "kicker", text: "Time spent listening" }),
+    n,
+    el("h2", { text: "minutes" }),
+    el("div", { class: "card tilt-r" }, el("p", { text: "That's about " + days + " days of music, straight through. Not proud, not ashamed." })));
+}
+
+function artist() {
+  return el("section", { class: "slide", style: "align-items:flex-start" },
+    stickers("star", "heart", "note"),
+    el("p", { class: "kicker", text: "Most played artist" }),
+    el("div", { class: "avatar", "aria-hidden": "true", text: initials(WRAPPED.topArtist.name) }),
+    el("h1", { text: WRAPPED.topArtist.name }),
+    el("div", { class: "card tilt-l" }, el("p", { text: fmt(WRAPPED.topArtist.plays) + " plays. Make of that what you will." })));
+}
+
+function songs() {
+  const list = el("ol", { class: "songs" });
+  WRAPPED.songs.forEach((s, i) => {
+    list.append(el("li", { class: "song" },
+      el("span", { class: "rank", "aria-hidden": "true", text: String(i + 1) }),
+      el("div", { class: "meta" }, el("div", { class: "title", text: s.title }), el("div", { class: "artist", text: s.artist })),
+      el("span", { class: "plays", text: fmt(s.plays) + "x" })));
+  });
+  return el("section", { class: "slide" },
+    stickers("heart", "note", "star"),
+    el("p", { class: "kicker", text: "Top 5 songs" }),
+    el("h2", { text: "Played to death" }),
+    list);
+}
+
+function genres() {
+  const pills = el("div", { class: "pills" });
+  WRAPPED.genres.forEach(g => pills.append(el("span", { class: "pill", text: g })));
+  return el("section", { class: "slide" },
+    stickers("cloud", "star", "heart"),
+    el("p", { class: "kicker", text: "What it sounds like" }),
+    el("h2", { text: "Top genres" }),
+    pills,
+    el("div", { class: "card tilt-r" },
+      el("p", { class: "kicker", text: "Listener type" }),
+      el("h2", { text: WRAPPED.personality.name }),
+      el("p", { text: WRAPPED.personality.blurb })),
+    el("p", { text: WRAPPED.funFact }));
+}
+
+function vibe() {
+  const pct = 70 + (hash(visitor + WRAPPED.owner) % 30);
+  const bar = el("b");
+  const meter = el("div", { class: "meter", role: "img", "aria-label": pct + " percent match" }, bar);
+  requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = pct + "%"; }));
+  return el("section", { class: "slide" },
+    stickers("heart", "heart", "star"),
+    el("p", { class: "kicker", text: "Compatibility (made up)" }),
+    el("h2", { text: visitor + " + " + WRAPPED.owner }),
+    el("p", { class: "big", text: pct + "%" }),
+    meter,
+    el("div", { class: "card tilt-l" }, el("p", { text: "This number comes from your name and mine. It means nothing. Songs are next." })));
+}
+
+function save() {
+  const list = el("ul", { class: "songs" });
+  WRAPPED.songs.forEach(s => {
+    list.append(el("li", { class: "song" },
+      el("div", { class: "meta" }, el("div", { class: "title", text: s.title }), el("div", { class: "artist", text: s.artist })),
+      el("a", { class: "btn small green", href: spotifyLink(s), target: "_blank", rel: "noopener noreferrer", "aria-label": "Open " + s.title + " in Spotify", text: "Open in Spotify" })));
+  });
+  const copyMsg = el("span", { class: "hint", role: "status" });
+  const copy = el("button", { class: "btn small white", type: "button", text: "Copy list" });
+  copy.addEventListener("click", async () => {
+    const text = WRAPPED.songs.map((s, i) => (i + 1) + ". " + s.title + " - " + s.artist).join("\n");
+    try { await navigator.clipboard.writeText(text); copyMsg.textContent = "Copied."; }
+    catch (e) { copyMsg.textContent = "Couldn't copy. Screenshot this page instead."; }
+  });
+  const replay = el("button", { class: "btn small", type: "button", text: "Again" });
+  replay.addEventListener("click", () => go(1));
+  return el("section", { class: "slide" },
+    stickers("note", "star", "heart"),
+    el("p", { class: "kicker", text: "That's it, " + visitor }),
+    el("h2", { text: "Take the songs" }),
+    el("p", { text: "Open a song in Spotify, then hit the heart or the plus to keep it." }),
+    list,
+    el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, copy, replay, copyMsg));
+}
+
+const SLIDES = [
+  { build: welcome, tone: "pink" },
+  { build: hello, tone: "butter" },
+  { build: minutes, tone: "lilac" },
+  { build: artist, tone: "mint" },
+  { build: songs, tone: "sky" },
+  { build: genres, tone: "peach" },
+  { build: vibe, tone: "pink" },
+  { build: save, tone: "butter" }
+];
+
+/* ---------- theme picker ---------- */
+const LOOKS = [["grunge", "Grunge"], ["sticker", "Sticker"], ["dusk", "Dusk"]];
+const looksBar = document.getElementById("looks");
+function setLook(look, save) {
+  if (!LOOKS.some(l => l[0] === look)) look = "grunge";
+  document.documentElement.dataset.look = look;
+  looksBar.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.look === look)));
+  if (save) { try { localStorage.setItem("wrapped-look", look); } catch (e) {} }
+}
+looksBar.append(el("span", { text: "Theme" }));
+LOOKS.forEach(([id, label]) => {
+  const chip = el("button", { class: "chip", type: "button", "data-look": id, "aria-pressed": "false", text: label });
+  chip.addEventListener("click", () => setLook(id, true));
+  looksBar.append(chip);
+});
+let savedLook = null;
+try { savedLook = localStorage.getItem("wrapped-look"); } catch (e) {}
+setLook(savedLook || WRAPPED.defaultTheme, false);
+
+/* ---------- shell ---------- */
+const app = document.getElementById("app");
+const stage = document.getElementById("stage");
+const progress = document.getElementById("progress");
+const nav = document.getElementById("nav");
+const count = document.getElementById("count");
+
+function go(n) {
+  if (n < 0 || n >= SLIDES.length) return;
+  if (n > 0 && !visitor) n = 0;
+  idx = n;
+  render();
+}
+function render() {
+  const s = SLIDES[idx];
+  app.dataset.tone = s.tone;
+  stage.replaceChildren(s.build());
+  if (WRAPPED.isSample) stage.append(el("span", { class: "sample-tag", text: "placeholder data" }));
+  progress.replaceChildren(...SLIDES.slice(1).map((_, i) => el("i", { class: i + 1 < idx ? "done" : i + 1 === idx ? "now" : "" })));
+  progress.style.visibility = idx === 0 ? "hidden" : "visible";
+  nav.hidden = idx === 0;
+  count.textContent = idx + " / " + (SLIDES.length - 1);
+  document.getElementById("back").style.visibility = idx <= 1 ? "hidden" : "visible";
+  document.getElementById("next").style.visibility = idx === SLIDES.length - 1 ? "hidden" : "visible";
+}
+
+stage.addEventListener("click", e => {
+  if (idx === 0) return;
+  if (e.target.closest("a, button, input, label")) return;
+  const r = stage.getBoundingClientRect();
+  go(e.clientX - r.left < r.width * 0.3 ? idx - 1 : idx + 1);
+});
+document.getElementById("next").addEventListener("click", () => go(idx + 1));
+document.getElementById("back").addEventListener("click", () => go(idx - 1));
+document.addEventListener("keydown", e => {
+  if (idx === 0 || e.target.closest("input")) return;
+  if (e.key === "ArrowRight") go(idx + 1);
+  if (e.key === "ArrowLeft") go(idx - 1);
+});
+
+render();
+</script>
+</body>
+</html>
