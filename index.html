@@ -2,30 +2,40 @@
 <html lang="en" data-look="grunge">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a090e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="My 2026 Spotify Wrapped as a page you can click through. Enter your name, play the games, take my songs.">
+<meta property="og:title" content="Mitchell's Wrapped">
+<meta property="og:description" content="My 2026 Spotify Wrapped as a page you can click through. Enter your name, play the games, take my songs.">
+<meta property="og:type" content="website">
 <title>Mitchell's Wrapped</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Bagel+Fat+One&family=Nunito:wght@600;800&family=Syne:wght@700;800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a phone-sized story. Three looks (grunge, sticker, dusk) share one layout and swap tokens.
-   Grunge is the default: dark washed-out colours, photocopy grain, label-maker tape, paper cards. */
+/* Layout idea: a phone-sized story, then a menu of games. Three looks (grunge, sticker, dusk) share one layout and swap tokens.
+   Grunge is the default: near-black screen, blurred iridescent glow at the edges like the Wrapped screens,
+   smoked-glass cards, photocopy grain, typewriter and poster type. */
 :root {
-  /* grunge / losercore (default) */
-  --page: #0d0c0b; --frame: #000;
-  --text: #efe9dc; --line: #14110e; --shadow: #080706;
-  --card: #d9d3c3; --card-ink: #1c1a17;
-  --tone-pink: #7d4a4f; --tone-butter: #756a3f; --tone-lilac: #5b5873;
-  --tone-mint: #4f6659; --tone-sky: #4d6275; --tone-peach: #82543d;
-  --a1: #c9b97a; --a2: #c99090; --a3: #a3b9a7; --a4: #97aec1; --a5: #aca5c7; --accent-ink: #1c1a17;
-  --btn: #d9d3c3; --btn2: #a3b9a7;
+  /* grunge / losercore, glassy (default) */
+  --page: #0a090e; --frame: rgba(255, 255, 255, .22);
+  --text: #f6f2ea; --line: rgba(255, 255, 255, .26); --shadow: rgba(0, 0, 0, .45);
+  --card: rgba(18, 14, 28, .52); --card-ink: #f6f2ea;
+  --tone-pink: #0e0c13; --tone-butter: #0e0c13; --tone-lilac: #0e0c13;
+  --tone-mint: #0e0c13; --tone-sky: #0e0c13; --tone-peach: #0e0c13;
+  --a1: rgba(198, 255, 58, .38); --a2: rgba(255, 61, 139, .46); --a3: rgba(47, 230, 255, .38);
+  --a4: rgba(124, 82, 255, .55); --a5: rgba(255, 122, 47, .46); --accent-ink: #f6f2ea;
+  --btn: #f6f2ea; --btn2: #c6ff3a;
   --display: "Anton", "Impact", "Arial Narrow", sans-serif;
   --body: "Courier Prime", "Courier New", monospace;
   --case: uppercase; --dw: 400; --bodyw: 400; --track: .01em;
-  --h1: 56px; --h2: 36px; --big: clamp(80px, 28vw, 132px); --fs: 16px;
-  --bw: 2px; --r-card: 2px; --r-btn: 2px; --r-pill: 2px; --r-round: 2px;
-  --sh: 4px 4px 0 var(--shadow); --sh-sm: 3px 3px 0 var(--shadow);
-  --sh-hover: 5px 5px 0 var(--shadow); --sh-active: 1px 1px 0 var(--shadow);
+  --h1: clamp(40px, 13.5vw, 56px); --h2: clamp(30px, 9.5vw, 36px); --big: clamp(80px, 28vw, 132px); --fs: 16px;
+  --bw: 1px; --r-card: 14px; --r-btn: 999px; --r-pill: 999px; --r-round: 50%;
+  --sh: 0 10px 30px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .22);
+  --sh-sm: 0 4px 14px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .2);
+  --sh-hover: 0 8px 22px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .3); --sh-active: none;
   --tone: var(--tone-pink);
   color-scheme: dark;
 }
@@ -64,8 +74,11 @@
   color-scheme: dark;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { height: 100%; margin: 0; }
+@supports (height: 100dvh) { html, body { height: 100dvh; } }
+button, a, input, .tile, .tog, .chip { touch-action: manipulation; }
 body {
   background: var(--page);
   color: var(--text);
@@ -90,14 +103,26 @@ body {
   transition: background-color .35s ease;
 }
 @media (min-width: 520px) {
-  #app { border: var(--bw) solid var(--frame); border-radius: calc(var(--r-card) + 12px); box-shadow: 8px 8px 0 var(--shadow); height: min(100%, 820px); }
+  #app { border: 1px solid var(--frame); border-radius: 36px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); height: min(100%, 820px); }
+  :root[data-look="sticker"] #app { border-width: 3px; box-shadow: 8px 8px 0 var(--shadow); }
 }
-#app[data-tone="pink"] { --tone: var(--tone-pink); }
-#app[data-tone="lilac"] { --tone: var(--tone-lilac); }
-#app[data-tone="mint"] { --tone: var(--tone-mint); }
-#app[data-tone="butter"] { --tone: var(--tone-butter); }
-#app[data-tone="sky"] { --tone: var(--tone-sky); }
-#app[data-tone="peach"] { --tone: var(--tone-peach); }
+#app[data-tone="pink"]   { --tone: var(--tone-pink);   --hue: 0deg;   --fx: 1;  --fy: 1; }
+#app[data-tone="lilac"]  { --tone: var(--tone-lilac);  --hue: 140deg; --fx: 1;  --fy: -1; }
+#app[data-tone="mint"]   { --tone: var(--tone-mint);   --hue: 210deg; --fx: -1; --fy: -1; }
+#app[data-tone="butter"] { --tone: var(--tone-butter); --hue: 70deg;  --fx: -1; --fy: 1; }
+#app[data-tone="sky"]    { --tone: var(--tone-sky);    --hue: 280deg; --fx: 1;  --fy: 1; }
+#app[data-tone="peach"]  { --tone: var(--tone-peach);  --hue: 330deg; --fx: -1; --fy: 1; }
+
+/* iridescent glow, grunge look only. Sits at the edges; the middle stays dark so text reads. */
+.blobs { display: none; position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  transform: scale(var(--fx, 1), var(--fy, 1)); filter: hue-rotate(var(--hue, 0deg)); transition: filter .9s ease; }
+:root[data-look="grunge"] .blobs { display: block; }
+.blobs i { position: absolute; border-radius: 50%; filter: blur(34px); animation: drift 14s ease-in-out infinite; }
+.blobs .b1 { width: 95%; height: 36%; top: -14%; left: -30%; rotate: -18deg; background: radial-gradient(ellipse at 50% 60%, #2fe6ff 0%, #2c4bff 38%, transparent 70%); }
+.blobs .b2 { width: 85%; height: 32%; top: -12%; right: -32%; rotate: 16deg; background: radial-gradient(ellipse at 50% 60%, #c6ff3a 0%, #ffe14a 28%, #ff3d8b 55%, transparent 72%); animation-delay: -4s; }
+.blobs .b3 { width: 100%; height: 34%; bottom: -17%; left: -24%; rotate: 8deg; background: radial-gradient(ellipse at 50% 40%, #ff3d8b 0%, #ff7a2f 35%, transparent 70%); animation-delay: -8s; }
+.blobs .b4 { width: 105%; height: 32%; bottom: -21%; right: -32%; rotate: -10deg; background: radial-gradient(ellipse at 50% 40%, #7c52ff 0%, #2fe6ff 34%, #c6ff3a 56%, transparent 72%); animation-delay: -11s; }
+@keyframes drift { 0%, 100% { translate: 0 0; } 50% { translate: 16px -12px; } }
 
 /* grunge texture: grain + vignette over everything, never blocks taps */
 :root[data-look="grunge"] #app::after {
@@ -107,8 +132,13 @@ body {
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 .95  0 0 0 .55 -.12'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
+/* smoked glass for every surface in the grunge look */
+:root[data-look="grunge"] :is(.card, .song, .pill, .stat, .kicker, .chip, .sample-tag, .field input, .meter, .avatar, .btn.white, .tile, .tog, .tape, #toast) {
+  -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+}
+
 /* theme picker */
-#looks { display: flex; gap: 6px; align-items: center; padding: 10px 16px 0; z-index: 6; position: relative; }
+#looks { display: flex; gap: 6px; align-items: center; padding: max(10px, env(safe-area-inset-top)) 16px 0; z-index: 6; position: relative; }
 #looks span { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin-right: 2px; }
 .chip {
   appearance: none; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700;
@@ -117,33 +147,44 @@ body {
   border: 1.5px solid var(--text); border-radius: var(--r-pill); padding: 3px 10px;
 }
 .chip[aria-pressed="true"] { background: var(--card); color: var(--card-ink); border-color: var(--card); }
+:root[data-look="grunge"] .chip { border: 1px solid var(--line); }
+:root[data-look="grunge"] .chip[aria-pressed="true"] { background: #f6f2ea; color: #14110e; border-color: #f6f2ea; }
 
 /* progress */
-#progress { display: flex; gap: 5px; padding: 10px 16px 0; z-index: 3; }
+#progress { position: relative; display: flex; gap: 4px; padding: 10px 16px 0; z-index: 3; }
 #progress i { flex: 1; height: 6px; border-radius: var(--r-pill); border: 1.5px solid var(--text); background: transparent; }
 #progress i.done { background: var(--text); }
 #progress i.now { background: var(--card); }
+:root[data-look="grunge"] #progress i { border-width: 1px; }
+:root[data-look="grunge"] #progress i.now { background: rgba(246, 242, 234, .45); }
 
-#stage { position: relative; flex: 1; min-height: 0; display: flex; }
+#stage { position: relative; z-index: 2; flex: 1; min-height: 0; display: flex; }
 .slide { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 20px 22px; overflow-y: auto; animation: pop .4s cubic-bezier(.2,1.2,.4,1); }
 @keyframes pop { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* centre short slides, but let tall ones start at the top and scroll (plain "center" clips the top on small phones) */
+.slide:not([style]) { justify-content: flex-start; }
+.slide:not([style])::before, .slide:not([style])::after { content: ""; flex: 1 0 0; }
 
 .kicker { font-family: var(--body); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
-:root[data-look="grunge"] .kicker { align-self: flex-start; background: var(--card); color: var(--card-ink); padding: 2px 9px; transform: rotate(-1.5deg); }
+:root[data-look="grunge"] .kicker { align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; }
 :root[data-look="sticker"] .kicker { font-family: var(--display); font-weight: 400; font-size: 15px; letter-spacing: .04em; }
 h1, h2 { font-family: var(--display); font-weight: var(--dw); text-transform: var(--case); letter-spacing: var(--track); margin: 0; line-height: 1.05; text-wrap: balance; }
 h1 { font-size: var(--h1); }
 h2 { font-size: var(--h2); }
-:root[data-look="grunge"] h1, :root[data-look="grunge"] h2 { text-shadow: 2px 2px 0 rgba(0, 0, 0, .55); }
+:root[data-look="grunge"] h1, :root[data-look="grunge"] h2, :root[data-look="grunge"] .big { text-shadow: 0 2px 14px rgba(0, 0, 0, .6); }
 .card h2 { text-shadow: none; }
+.card .kicker { display: inline-block; margin-bottom: 8px; }
+:root[data-look="grunge"] .card .kicker { background: rgba(255, 255, 255, .08); }
+.card.mini h2 { font-size: 26px; }
 p { margin: 0; text-wrap: pretty; }
+:root[data-look="grunge"] p { text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
 .big { font-family: var(--display); font-weight: var(--dw); font-size: var(--big); line-height: 1; margin: 0; font-variant-numeric: tabular-nums; }
-:root[data-look="grunge"] .big { text-shadow: 3px 3px 0 rgba(0, 0, 0, .55); }
+[data-egg] { cursor: pointer; }
 
 .card { position: relative; background: var(--card); color: var(--card-ink); border: var(--bw) solid var(--line); border-radius: var(--r-card); box-shadow: var(--sh); padding: 16px 18px; }
-:root[data-look="grunge"] .card::before { content: ""; position: absolute; top: -13px; left: 50%; width: 76px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgba(226, 214, 170, .8); border: 1px solid rgba(0, 0, 0, .18); }
-.tilt-l { transform: rotate(-1.6deg); }
-.tilt-r { transform: rotate(1.6deg); }
+:root[data-look="grunge"] .card p { text-shadow: none; }
+.tilt-l { transform: rotate(-1.2deg); }
+.tilt-r { transform: rotate(1.2deg); }
 
 /* controls */
 .btn {
@@ -156,32 +197,41 @@ p { margin: 0; text-wrap: pretty; }
 }
 .btn:hover { transform: translate(-1px, -1px); box-shadow: var(--sh-hover); }
 .btn:active { transform: translate(3px, 3px); box-shadow: var(--sh-active); }
-.btn.small { font-size: 15px; padding: 7px 12px; box-shadow: var(--sh-sm); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn.small { font-size: 15px; padding: 7px 14px; box-shadow: var(--sh-sm); }
 .btn.green { background: var(--btn2); }
 .btn.white { background: var(--card); color: var(--card-ink); }
+:root[data-look="grunge"] .btn:not(.white) { color: #14110e; border-color: transparent; }
+:root[data-look="grunge"] .btn.white { background: rgba(18, 14, 28, .72); }
 :focus-visible { outline: 2px dashed var(--text); outline-offset: 3px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field label { font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
 .field input {
   font: inherit; font-weight: 700; font-size: 20px; color: var(--card-ink);
-  background: var(--card); border: var(--bw) solid var(--line); border-radius: var(--r-btn); padding: 12px 14px;
+  background: var(--card); border: var(--bw) solid var(--line); border-radius: var(--r-btn); padding: 12px 18px;
   box-shadow: var(--sh);
 }
 .field input::placeholder { color: #75706a; opacity: 1; }
+:root[data-look="grunge"] .field input::placeholder { color: #aaa2b8; }
 :root[data-look="dusk"] .field input::placeholder { color: #9d96c4; }
 .hint { min-height: 1.4em; font-size: 14px; font-weight: 700; }
 
 /* nav row */
-#nav { display: flex; justify-content: space-between; align-items: center; padding: 0 18px 16px; z-index: 6; position: relative; }
+#nav { display: flex; justify-content: space-between; align-items: center; padding: 0 18px max(16px, env(safe-area-inset-bottom)); z-index: 6; position: relative; }
 #nav[hidden] { display: none; }
 #nav span { font-size: 14px; font-weight: 700; }
+
+/* toast */
+#toast { position: absolute; left: 50%; bottom: 78px; z-index: 7; transform: translateX(-50%) translateY(10px); opacity: 0; pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease; max-width: 86%; text-align: center; font-weight: 700; font-size: 14px;
+  background: var(--card); color: var(--card-ink); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 8px 16px; box-shadow: var(--sh-sm); }
+#toast.show { opacity: 1; transform: translateX(-50%); }
 
 /* lists */
 .songs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .song { display: flex; align-items: center; gap: 12px; background: var(--card); color: var(--card-ink); border: var(--bw) solid var(--line); border-radius: var(--r-card); padding: 10px 12px; box-shadow: var(--sh); }
-:root[data-look="grunge"] .song:nth-child(odd) { transform: rotate(-.5deg); }
-:root[data-look="grunge"] .song:nth-child(even) { transform: rotate(.5deg); }
 .song .rank { font-family: var(--display); font-weight: var(--dw); font-size: 24px; width: 36px; height: 36px; flex: none; display: grid; place-items: center; color: var(--accent-ink); background: var(--a1); border: var(--bw) solid var(--line); border-radius: var(--r-round); line-height: 1; }
 .song:nth-child(2) .rank { background: var(--a2); }
 .song:nth-child(3) .rank { background: var(--a3); }
@@ -191,6 +241,24 @@ p { margin: 0; text-wrap: pretty; }
 .song .title { font-weight: 700; overflow-wrap: anywhere; line-height: 1.2; }
 .song .artist { font-size: 14px; opacity: .8; overflow-wrap: anywhere; }
 .song .plays { font-size: 13px; font-weight: 700; white-space: nowrap; }
+:root[data-look="grunge"] .song p, :root[data-look="grunge"] .song div { text-shadow: none; }
+
+/* menu and answer tiles */
+.menu { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.tile { appearance: none; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
+  font: inherit; color: var(--card-ink); background: var(--card); border: var(--bw) solid var(--line); border-radius: var(--r-card); box-shadow: var(--sh); padding: 12px 14px;
+  transition: transform .1s ease; }
+.tile:hover:not(:disabled) { transform: translateY(-2px); }
+.tile b { display: block; font-family: var(--display); font-weight: var(--dw); text-transform: var(--case); letter-spacing: .02em; font-size: 20px; line-height: 1.1; }
+.tile small { display: block; font-size: 13px; opacity: .8; }
+.tile .badge { font-weight: 700; font-size: 13px; white-space: nowrap; background: var(--a1); color: var(--accent-ink); border-radius: var(--r-pill); padding: 2px 10px; }
+.tile.right { background: var(--btn2); color: #14110e; }
+.tile.wrong { background: var(--a2); color: var(--accent-ink); }
+.tile:disabled { cursor: default; }
+
+.tog { appearance: none; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; color: var(--card-ink); background: var(--card);
+  border: var(--bw) solid var(--line); border-radius: var(--r-pill); padding: 6px 12px; box-shadow: var(--sh-sm); }
+.tog[aria-pressed="true"] { background: var(--btn); color: #14110e; }
 
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill { font-family: var(--display); font-weight: var(--dw); text-transform: var(--case); letter-spacing: .02em; font-size: 17px; color: var(--accent-ink); background: var(--a1); border: var(--bw) solid var(--line); border-radius: var(--r-pill); padding: 4px 14px; box-shadow: var(--sh-sm); }
@@ -199,12 +267,63 @@ p { margin: 0; text-wrap: pretty; }
 .pill:nth-child(5n+4) { background: var(--a4); }
 .pill:nth-child(5n) { background: var(--a5); }
 
-.avatar { width: 120px; height: 120px; border-radius: var(--r-round); border: var(--bw) solid var(--line); background: var(--a1); color: var(--accent-ink); box-shadow: var(--sh); display: grid; place-items: center; font-family: var(--display); font-weight: var(--dw); font-size: 52px; }
-:root[data-look="grunge"] .avatar { filter: grayscale(.5) contrast(1.1); transform: rotate(-2deg); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat { background: var(--card); color: var(--card-ink); border: var(--bw) solid var(--line); border-radius: var(--r-card); box-shadow: var(--sh-sm); padding: 10px 14px; }
+.stat b { display: block; font-family: var(--display); font-weight: var(--dw); font-size: 30px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+
 .meter { height: 26px; border: var(--bw) solid var(--line); border-radius: var(--r-pill); background: var(--card); overflow: hidden; }
 .meter b { display: block; height: 100%; background: var(--a2); width: 0; transition: width 1s cubic-bezier(.2,1.1,.4,1) .2s; }
+:root[data-look="grunge"] .meter b { background: linear-gradient(90deg, #2fe6ff, #c6ff3a, #ff3d8b); }
 
 .sample-tag { position: absolute; top: 6px; right: 12px; z-index: 4; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: var(--card); color: var(--card-ink); border: 1.5px solid var(--line); border-radius: var(--r-pill); padding: 2px 10px; transform: rotate(3deg); }
+
+/* easter eggs */
+.glitch { animation: glitch .55s steps(2, end) 1; }
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-4px, 2px); text-shadow: 4px 0 #ff3d8b, -4px 0 #2fe6ff; }
+  40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-3px, 0); text-shadow: -4px 0 #ff3d8b, 4px 0 #2fe6ff; }
+  100% { transform: none; }
+}
+.shake { animation: shake .35s ease 1; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+/* mixtape cassette */
+.tape { background: var(--card); border: var(--bw) solid var(--line); border-radius: 16px; box-shadow: var(--sh); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.tape-label { background: #e9e3d3; color: #1c1a17; border-radius: 6px; padding: 7px 10px; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; display: flex; justify-content: space-between; gap: 8px; transform: rotate(-.6deg); }
+:root[data-look="grunge"] .tape-label { text-shadow: none; }
+.tape-window { display: flex; align-items: center; justify-content: space-around; background: rgba(0, 0, 0, .45); border: 1px solid var(--line); border-radius: 40px; padding: 8px 20px; }
+.reel { position: relative; width: 58px; height: 58px; border-radius: 50%; border: 3px solid #e9e3d3; background: repeating-conic-gradient(#e9e3d3 0 16deg, transparent 16deg 60deg); animation: spin 3s linear infinite; cursor: pointer; }
+.reel::after { content: ""; position: absolute; inset: 18px; border-radius: 50%; background: #14110e; border: 2px solid #e9e3d3; }
+.reel.fast { animation-duration: .5s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tracks { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.tracks li { display: flex; gap: 10px; padding: 7px 2px; border-bottom: 1px dashed var(--line); overflow-wrap: anywhere; }
+.tracks li span { opacity: .65; font-weight: 700; flex: none; }
+
+/* mood wheel */
+.wheel-wrap { position: relative; width: min(74vw, 290px); aspect-ratio: 1; margin: 6px auto 0; }
+.wheel { width: 100%; height: 100%; transition: transform 3.6s cubic-bezier(.12, .8, .2, 1); filter: drop-shadow(0 8px 20px rgba(0, 0, 0, .45)); }
+.pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); z-index: 2; width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 24px solid var(--text); filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .5)); }
+.wheel text { font-family: var(--display); font-size: 11px; letter-spacing: .04em; fill: var(--accent-ink); }
+.seg0 { fill: var(--a1); } .seg1 { fill: var(--a2); } .seg2 { fill: var(--a3); } .seg3 { fill: var(--a4); } .seg4 { fill: var(--a5); } .seg5 { fill: var(--a4); }
+.wheel path { stroke: rgba(255, 255, 255, .35); stroke-width: .8; }
+:root[data-look="sticker"] .wheel path { stroke: #2a1740; stroke-width: 1.2; }
+
+/* tap game */
+.game { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; position: relative; flex: 1; min-height: 340px; border: var(--bw) solid var(--line); border-radius: var(--r-card); overflow: hidden; background: rgba(8, 6, 14, .6); color: #fff; }
+.game canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.hud { position: absolute; top: 8px; left: 12px; right: 12px; z-index: 2; display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; pointer-events: none; }
+.judge { position: absolute; left: 0; right: 0; top: 36%; z-index: 2; text-align: center; font-family: var(--display); font-weight: var(--dw); font-size: 34px; text-transform: var(--case); pointer-events: none; opacity: 0; transition: opacity .15s ease; text-shadow: 0 2px 10px rgba(0, 0, 0, .7); }
+.overlay { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(0, 0, 0, .35); }
+.overlay .card { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; width: 100%; }
+.overlay .card, .overlay .card p { color: #f6f2ea; }
+.overlay .card { background: rgba(18, 14, 28, .88); border-color: rgba(255, 255, 255, .26); }
+
+/* share card */
+.cardcv { display: block; align-self: center; width: auto; height: auto; max-width: 100%; max-height: 44vh; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sh); }
 
 /* stickers only belong to the sticker look */
 .sticker { display: none; position: absolute; pointer-events: none; width: 54px; height: 54px; z-index: 0; animation: bob 4s ease-in-out infinite; }
@@ -217,16 +336,18 @@ p { margin: 0; text-wrap: pretty; }
 .slide > * { position: relative; z-index: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide, .sticker { animation: none; }
-  .meter b, #app, .btn { transition: none; }
+  .slide, .sticker, .blobs i, .glitch, .shake, .reel { animation: none; }
+  .meter b, #app, .btn, .blobs, .wheel, #toast, .tile { transition: none; }
 }
 </style>
 </head>
 <body>
 <main id="app" data-tone="pink" aria-live="polite">
+  <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
   <div id="looks" role="group" aria-label="Theme"></div>
   <div id="progress" aria-hidden="true"></div>
   <div id="stage"></div>
+  <div id="toast" role="status"></div>
   <div id="nav" hidden>
     <button class="btn small white" id="back" type="button">&larr; Back</button>
     <span id="count"></span>
@@ -236,27 +357,40 @@ p { margin: 0; text-wrap: pretty; }
 
 <script>
 /* ============================================================
-   EDIT THIS BLOCK: it is the only part that holds Mitchell's data.
-   Set isSample to false once the real numbers are in.
+   All of Mitchell's Wrapped numbers live in this block.
    defaultTheme: "grunge", "sticker" or "dusk".
    ============================================================ */
 const WRAPPED = {
-  isSample: true,
+  isSample: false,
   defaultTheme: "grunge",
   owner: "Mitchell",
   year: 2026,
-  minutes: 48210,
-  topArtist: { name: "Burna Boy", plays: 1204 },
-  songs: [
-    { title: "Last Last", artist: "Burna Boy", plays: 212 },
-    { title: "Calm Down", artist: "Rema", plays: 187 },
-    { title: "Essence", artist: "Wizkid", plays: 164 },
-    { title: "Love Nwantiti", artist: "CKay", plays: 151 },
-    { title: "Soweto", artist: "Victony", plays: 139 }
+  minutes: 18807,
+  minutesRank: "Top 19% of listeners worldwide.",
+  stats: [
+    { n: "1,655", l: "artists" },
+    { n: "3,126", l: "songs" },
+    { n: "14", l: "albums" },
+    { n: "76", l: "playlists" }
   ],
-  genres: ["Afrobeats", "Alté", "R&B", "Amapiano", "Gospel"],
-  personality: { name: "The Night Owl", blurb: "Most of the listening happens after 10pm, alone, on headphones." },
-  funFact: "The number one song got played on 212 different days."
+  topArtists: ["Jorge Rivera-Herrans", "Cage The Elephant", "Harry Styles", "Conan Gray", "Arctic Monkeys"],
+  topArtistNote: "551 minutes together. I'm in their top 13% of fans worldwide.",
+  songs: [
+    { title: "Dracula", artist: "Tame Impala", plays: 31 },
+    { title: "Fluorescent Adolescent", artist: "Arctic Monkeys" },
+    { title: "Aperture", artist: "Harry Styles" },
+    { title: "The Adults Are Talking", artist: "The Strokes" },
+    { title: "Rollin' (Air Raid Vehicle)", artist: "Limp Bizkit" }
+  ],
+  songNote: "Fluorescent Adolescent was my song for all of October.",
+  genres: ["Britpop", "Pop Rock", "Soft pop", "Broadway", "Pop Rap"],
+  genreCount: 402,
+  genreNote: "402 genres in total. I get around.",
+  topAlbum: { title: "Kiss All The Time. Disco, Occasionally.", artist: "Harry Styles", note: "243 minutes." },
+  age: { now: 45, before: 67, note: "A music midlife crisis. I went from the early 70s to the late 90s." },
+  soundStatus: { name: "Single", note: "I like to play the field. 588 new artists this year." },
+  place: { name: "An empty pool in 1990s California", note: "Gritty riffs and unbridled energy." },
+  firstSong: { title: "Nobody", artist: "OneRepublic", when: "1 January at 12:56" }
 };
 
 /* ---------- helpers ---------- */
@@ -273,6 +407,11 @@ function el(tag, attrs, ...kids) {
 const fmt = n => n.toLocaleString("en-US");
 const spotifyLink = s => "https://open.spotify.com/search/" + encodeURIComponent(s.title + " " + s.artist);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
 
 const SHAPES = {
   star: '<svg viewBox="0 0 50 50"><path d="M25 3l6.5 14.7 16 1.6-12 10.8 3.5 15.7L25 37.5 11 45.8l3.5-15.7-12-10.8 16-1.6z" fill="#ffe38a" stroke="#2a1740" stroke-width="3" stroke-linejoin="round"/></svg>',
@@ -289,20 +428,40 @@ function stickers(a, b, c) {
   });
   return wrap;
 }
-function initials(name) {
-  return name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
-}
-function hash(str) {
-  let h = 0;
-  for (const ch of str.toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return h;
-}
 
 /* ---------- state ---------- */
+const STATE = { quiz: null, match: null, best: 0 };
+try { STATE.best = Number(localStorage.getItem("wrapped-best")) || 0; } catch (e) {}
 let idx = 0;
+let screenName = null;
 let visitor = "";
+let cleanup = null;
 
-/* ---------- slides ---------- */
+const toastEl = document.getElementById("toast");
+let toastTimer = 0;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
+
+/* ---------- easter eggs ---------- */
+const eggCount = {};
+function say(key, lines) {
+  const i = eggCount[key] || 0;
+  toast(lines[i % lines.length]);
+  eggCount[key] = i + 1;
+}
+function retrigger(node, cls) { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
+const EGGS = {
+  glitch(n) { retrigger(n, "glitch"); say("glitch", ["Stop looking at me.", "Yes, 551 minutes. Moving on.", "They have no idea who I am."]); },
+  count(n) { retrigger(n, "shake"); say("count", ["Counting again won't change it.", "Still " + fmt(WRAPPED.minutes) + ".", "Okay, that's enough."]); },
+  reel() { document.querySelectorAll(".reel").forEach(r => r.classList.toggle("fast")); say("reel", ["Rewinding.", "Fast forward.", "It's a cassette, not a miracle."]); },
+  single() { say("single", ["Noted by no one.", "Single, never without headphones.", "Next."]); }
+};
+
+/* ---------- story slides ---------- */
 function welcome() {
   const input = el("input", { id: "name", type: "text", autocomplete: "given-name", maxlength: "24", placeholder: "Your name", "aria-describedby": "hint" });
   const hint = el("p", { class: "hint", id: "hint" });
@@ -320,7 +479,7 @@ function welcome() {
     stickers("star", "heart", "note"),
     el("p", { class: "kicker", text: WRAPPED.owner + " / wrapped " + WRAPPED.year }),
     el("h1", { text: "I listened to a lot of music this year. You can look." }),
-    el("p", { text: "Put your name in and click through. At the end, take whatever songs you want." }),
+    el("p", { text: "Put your name in and click through. At the end there are games, and you can take whatever songs you want." }),
     form);
 }
 
@@ -329,11 +488,11 @@ function hello() {
     stickers("heart", "star", "cloud"),
     el("p", { class: "kicker", text: "Hi, " + visitor }),
     el("h1", { text: "Here's my " + WRAPPED.year }),
-    el("div", { class: "card tilt-l" }, el("p", { text: "Tap the right side of the screen to go forward, the left to go back. It's not long." })));
+    el("div", { class: "card tilt-l" }, el("p", { text: "Tap the right side of the screen to go forward, the left to go back. Some things react when you tap them." })));
 }
 
 function minutes() {
-  const n = el("p", { class: "big", text: fmt(WRAPPED.minutes) });
+  const n = el("p", { class: "big", "data-egg": "count", text: fmt(WRAPPED.minutes) });
   const days = (WRAPPED.minutes / 1440).toFixed(1);
   if (!reduceMotion) {
     const start = performance.now(), dur = 1300;
@@ -344,21 +503,58 @@ function minutes() {
     };
     requestAnimationFrame(tick);
   }
+  const grid = el("div", { class: "stats" });
+  WRAPPED.stats.forEach(s => grid.append(el("div", { class: "stat" }, el("b", { text: s.n }), el("span", { text: s.l }))));
   return el("section", { class: "slide" },
     stickers("note", "cloud", "star"),
     el("p", { class: "kicker", text: "Time spent listening" }),
     n,
     el("h2", { text: "minutes" }),
-    el("div", { class: "card tilt-r" }, el("p", { text: "That's about " + days + " days of music, straight through. Not proud, not ashamed." })));
+    el("p", { text: WRAPPED.minutesRank + " That's about " + days + " days of music, straight through." }),
+    grid);
 }
 
-function artist() {
-  return el("section", { class: "slide", style: "align-items:flex-start" },
+function loser() {
+  const SCORES = [87, 91, 94, 97, 100];
+  const LINES = ["Not a great number. Not a bad one either.", "Recalculated. Worse.", "Higher. Somehow.", "Okay, now it's just insulting.", "That's the maximum. It stays at 100."];
+  let step = 0;
+  const num = el("p", { class: "big", text: String(SCORES[0]) });
+  const line = el("p", { text: LINES[0] });
+  const again = el("button", { class: "btn small", type: "button", text: "Recalculate" });
+  again.addEventListener("click", () => {
+    step = Math.min(step + 1, SCORES.length - 1);
+    num.textContent = String(SCORES[step]);
+    line.textContent = LINES[step];
+    retrigger(num, "shake");
+  });
+  const hours = Math.round(WRAPPED.minutes / 60);
+  const list = el("ul", { class: "tracks" },
+    el("li", {}, el("span", { text: "01" }), "Listened for " + hours + " hours. About " + (WRAPPED.minutes / 1440).toFixed(0) + " days with headphones on."),
+    el("li", {}, el("span", { text: "02" }), WRAPPED.songs[0].plays + " plays of " + WRAPPED.songs[0].title + ". Every one on purpose."),
+    el("li", {}, el("span", { text: "03" }), WRAPPED.genreCount + " genres, and still these five songs."));
+  return el("section", { class: "slide" },
+    stickers("cloud", "heart", "star"),
+    el("p", { class: "kicker", text: "Loser index (made up)" }),
+    num,
+    el("h2", { text: "out of 100" }),
+    line,
+    list,
+    el("div", { class: "row" }, again));
+}
+
+function artists() {
+  const list = el("ol", { class: "songs" });
+  WRAPPED.topArtists.forEach((a, i) => {
+    list.append(el("li", { class: "song" },
+      el("span", { class: "rank", "aria-hidden": "true", text: String(i + 1) }),
+      el("div", { class: "meta" }, el("div", { class: "title", text: a }))));
+  });
+  return el("section", { class: "slide" },
     stickers("star", "heart", "note"),
     el("p", { class: "kicker", text: "Most played artist" }),
-    el("div", { class: "avatar", "aria-hidden": "true", text: initials(WRAPPED.topArtist.name) }),
-    el("h1", { text: WRAPPED.topArtist.name }),
-    el("div", { class: "card tilt-l" }, el("p", { text: fmt(WRAPPED.topArtist.plays) + " plays. Make of that what you will." })));
+    el("h1", { "data-egg": "glitch", text: WRAPPED.topArtists[0] }),
+    el("p", { text: WRAPPED.topArtistNote }),
+    list);
 }
 
 function songs() {
@@ -367,42 +563,112 @@ function songs() {
     list.append(el("li", { class: "song" },
       el("span", { class: "rank", "aria-hidden": "true", text: String(i + 1) }),
       el("div", { class: "meta" }, el("div", { class: "title", text: s.title }), el("div", { class: "artist", text: s.artist })),
-      el("span", { class: "plays", text: fmt(s.plays) + "x" })));
+      s.plays ? el("span", { class: "plays", text: fmt(s.plays) + " plays" }) : null));
   });
   return el("section", { class: "slide" },
     stickers("heart", "note", "star"),
     el("p", { class: "kicker", text: "Top 5 songs" }),
     el("h2", { text: "Played to death" }),
-    list);
+    list,
+    el("p", { text: WRAPPED.songNote }));
 }
 
 function genres() {
   const pills = el("div", { class: "pills" });
   WRAPPED.genres.forEach(g => pills.append(el("span", { class: "pill", text: g })));
+  const a = WRAPPED.topAlbum;
   return el("section", { class: "slide" },
     stickers("cloud", "star", "heart"),
     el("p", { class: "kicker", text: "What it sounds like" }),
     el("h2", { text: "Top genres" }),
     pills,
-    el("div", { class: "card tilt-r" },
-      el("p", { class: "kicker", text: "Listener type" }),
-      el("h2", { text: WRAPPED.personality.name }),
-      el("p", { text: WRAPPED.personality.blurb })),
-    el("p", { text: WRAPPED.funFact }));
+    el("p", { text: WRAPPED.genreNote }),
+    el("div", { class: "card mini tilt-r" },
+      el("p", { class: "kicker", text: "Top album" }),
+      el("h2", { text: a.title }),
+      el("p", { text: a.artist + ". " + a.note })));
 }
 
-function vibe() {
-  const pct = 70 + (hash(visitor + WRAPPED.owner) % 30);
-  const bar = el("b");
-  const meter = el("div", { class: "meter", role: "img", "aria-label": pct + " percent match" }, bar);
-  requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = pct + "%"; }));
+function age() {
   return el("section", { class: "slide" },
-    stickers("heart", "heart", "star"),
-    el("p", { class: "kicker", text: "Compatibility (made up)" }),
-    el("h2", { text: visitor + " + " + WRAPPED.owner }),
-    el("p", { class: "big", text: pct + "%" }),
-    meter,
-    el("div", { class: "card tilt-l" }, el("p", { text: "This number comes from your name and mine. It means nothing. Songs are next." })));
+    stickers("cloud", "star", "note"),
+    el("p", { class: "kicker", text: "Listening age" }),
+    el("p", { class: "big", text: String(WRAPPED.age.now) }),
+    el("div", { class: "card tilt-l" },
+      el("p", { text: "Last year it was " + WRAPPED.age.before + ". " + WRAPPED.age.note })));
+}
+
+function details() {
+  return el("section", { class: "slide" },
+    stickers("heart", "cloud", "star"),
+    el("p", { class: "kicker", text: "The small print" }),
+    el("div", { class: "card mini tilt-l", "data-egg": "single" },
+      el("p", { class: "kicker", text: "Sound status" }),
+      el("h2", { text: WRAPPED.soundStatus.name }),
+      el("p", { text: WRAPPED.soundStatus.note })),
+    el("div", { class: "card mini tilt-r" },
+      el("p", { class: "kicker", text: "Listening place" }),
+      el("h2", { text: WRAPPED.place.name }),
+      el("p", { text: WRAPPED.place.note })),
+    el("div", { class: "card mini tilt-l" },
+      el("p", { class: "kicker", text: "First song of " + WRAPPED.year }),
+      el("h2", { text: WRAPPED.firstSong.title }),
+      el("p", { text: WRAPPED.firstSong.artist + ", " + WRAPPED.firstSong.when + "." })));
+}
+
+function mixtape() {
+  let side = 0;
+  const labelL = el("span");
+  const labelR = el("span", { text: WRAPPED.owner + " " + WRAPPED.year });
+  const tracks = el("ol", { class: "tracks" });
+  function paint() {
+    labelL.textContent = side === 0 ? "Side A / Top songs" : "Side B / Top artists";
+    const rows = side === 0 ? WRAPPED.songs.map(s => s.title + " / " + s.artist) : WRAPPED.topArtists;
+    tracks.replaceChildren(...rows.map((r, i) => el("li", {}, el("span", { text: "0" + (i + 1) }), r)));
+  }
+  paint();
+  const flip = el("button", { class: "btn small", type: "button", text: "Flip the tape" });
+  flip.addEventListener("click", () => { side = 1 - side; paint(); });
+  const reels = el("div", { class: "tape-window" },
+    el("div", { class: "reel", "data-egg": "reel", "aria-hidden": "true" }),
+    el("div", { class: "reel", "data-egg": "reel", "aria-hidden": "true" }));
+  return el("section", { class: "slide" },
+    stickers("note", "heart", "star"),
+    el("p", { class: "kicker", text: "The mixtape" }),
+    el("div", { class: "tape tilt-l" }, el("div", { class: "tape-label" }, labelL, labelR), reels),
+    tracks,
+    el("div", { class: "row" }, flip));
+}
+
+/* ---------- hub ---------- */
+function menuBtn() {
+  const b = el("button", { class: "btn small white", type: "button", text: "← Menu", style: "align-self:flex-start" });
+  b.addEventListener("click", () => go(HUB_INDEX));
+  return b;
+}
+function hub() {
+  const items = [
+    { t: "Quiz", s: "How well do you know me?", badge: () => STATE.quiz != null ? STATE.quiz + "/5" : "", run: () => openScreen("quiz") },
+    { t: "Tap game", s: "Hit the beat. Three lanes.", badge: () => STATE.best ? "Best " + fmt(STATE.best) : "", run: () => openScreen("tap") },
+    { t: "Mood wheel", s: "Spin it, get one of my songs.", badge: () => "", run: () => openScreen("wheel") },
+    { t: "Taste match", s: "Pick genres, see how alike we are.", badge: () => STATE.match ? STATE.match.pct + "%" : "", run: () => openScreen("match") },
+    { t: "Your card", s: "A card with your name on it.", badge: () => "", run: () => openScreen("card") },
+    { t: "Take the songs", s: "Open my top 5 in Spotify.", badge: () => "", run: () => go(SLIDES.length - 1) }
+  ];
+  const list = el("ul", { class: "menu" });
+  items.forEach(it => {
+    const b = el("button", { class: "tile", type: "button" },
+      el("span", {}, el("b", { text: it.t }), el("small", { text: it.s })));
+    const badge = it.badge();
+    if (badge) b.append(el("span", { class: "badge", text: badge }));
+    b.addEventListener("click", it.run);
+    list.append(el("li", {}, b));
+  });
+  return el("section", { class: "slide" },
+    stickers("star", "note", "heart"),
+    el("p", { class: "kicker", text: "That's my year, " + visitor }),
+    el("h2", { text: "Now the fun part" }),
+    list);
 }
 
 function save() {
@@ -419,27 +685,496 @@ function save() {
     try { await navigator.clipboard.writeText(text); copyMsg.textContent = "Copied."; }
     catch (e) { copyMsg.textContent = "Couldn't copy. Screenshot this page instead."; }
   });
-  const replay = el("button", { class: "btn small", type: "button", text: "Again" });
-  replay.addEventListener("click", () => go(1));
+  const toMenu = el("button", { class: "btn small", type: "button", text: "Back to games" });
+  toMenu.addEventListener("click", () => go(HUB_INDEX));
   return el("section", { class: "slide" },
     stickers("note", "star", "heart"),
     el("p", { class: "kicker", text: "That's it, " + visitor }),
     el("h2", { text: "Take the songs" }),
     el("p", { text: "Open a song in Spotify, then hit the heart or the plus to keep it." }),
     list,
-    el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, copy, replay, copyMsg));
+    el("div", { class: "row" }, copy, toMenu, copyMsg));
 }
 
+/* ---------- quiz ---------- */
+function makeQuiz() {
+  const W = WRAPPED;
+  return [
+    { q: "Which song did I play the most?", answer: W.songs[0].title, options: [W.songs[0].title, W.songs[1].title, W.songs[2].title, W.firstSong.title] },
+    { q: "Who is my most played artist?", answer: W.topArtists[0], options: [W.topArtists[0], W.topArtists[2], W.topArtists[4], W.songs[0].artist] },
+    { q: "How many minutes did I listen for?", answer: fmt(W.minutes), options: [fmt(W.minutes), fmt(12350), fmt(24960), fmt(31244)] },
+    { q: "What was my listening age this year?", answer: String(W.age.now), options: [String(W.age.now), "29", String(W.age.before), "53"] },
+    { q: "What was the first song I played in " + W.year + "?", answer: W.firstSong.title, options: [W.firstSong.title, W.songs[0].title, W.songs[3].title, "Auld Lang Syne"] }
+  ];
+}
+function quiz() {
+  const qs = makeQuiz();
+  let i = 0, score = 0;
+  const root = el("section", { class: "slide", style: "justify-content:flex-start" });
+  function show() {
+    if (i >= qs.length) { result(); return; }
+    const q = qs[i];
+    const feedback = el("p", { class: "hint", role: "status" });
+    const next = el("button", { class: "btn small", type: "button", text: i === qs.length - 1 ? "See score" : "Next", hidden: "" });
+    next.addEventListener("click", () => { i++; show(); });
+    const list = el("div", { class: "menu" });
+    const tiles = shuffle(q.options).map(o => {
+      const b = el("button", { class: "tile", type: "button" }, el("span", { text: o }));
+      b.dataset.v = o;
+      list.append(b);
+      return b;
+    });
+    tiles.forEach(b => b.addEventListener("click", () => {
+      tiles.forEach(t => { t.disabled = true; if (t.dataset.v === q.answer) t.classList.add("right"); });
+      if (b.dataset.v === q.answer) { score++; feedback.textContent = ["Yes.", "Correct.", "Obviously."][i % 3]; }
+      else { b.classList.add("wrong"); feedback.textContent = "Nope. It's " + q.answer + "."; }
+      next.hidden = false;
+    }));
+    root.replaceChildren(menuBtn(),
+      el("p", { class: "kicker", text: "Question " + (i + 1) + " of " + qs.length }),
+      el("h2", { text: q.q }), list, feedback, el("div", { class: "row" }, next));
+  }
+  function result() {
+    STATE.quiz = Math.max(STATE.quiz == null ? 0 : STATE.quiz, score);
+    const roast = ["Did you read any of the slides?", "Barely paying attention.", "Acquaintance energy.", "Fine. You were listening.", "Annoyingly close.", "Okay, stalker."][score];
+    const again = el("button", { class: "btn small", type: "button", text: "Again" });
+    again.addEventListener("click", () => openScreen("quiz"));
+    root.replaceChildren(menuBtn(),
+      el("p", { class: "kicker", text: "Quiz done, " + visitor }),
+      el("p", { class: "big", text: score + "/" + qs.length }),
+      el("p", { text: roast }),
+      el("div", { class: "row" }, again));
+  }
+  show();
+  return root;
+}
+
+/* ---------- tap game ---------- */
+function tapGame() {
+  const LANES = 3, COLORS = ["#c6ff3a", "#ff3d8b", "#2fe6ff"], KEYS = ["A", "S", "D"];
+  const BEAT = 600, TRAVEL = 1300, TOTAL = 40, WINDOW = 170, PERFECT = 75;
+  let state = "idle", notes = [], startT = 0, endT = 0, score = 0, combo = 0, hits = 0, perfects = 0, maxCombo = 0;
+  let raf = 0, effects = [], nextBeat = 0, ac = null, soundOn = true, judgeTimer = 0;
+
+  const canvas = el("canvas", { "aria-label": "Tap game" });
+  const scoreEl = el("span", { text: "Score 0" });
+  const comboEl = el("span");
+  const judge = el("div", { class: "judge" });
+  const game = el("div", { class: "game" }, canvas, el("div", { class: "hud" }, scoreEl, comboEl), judge);
+  const soundBtn = el("button", { class: "btn small white", type: "button", text: "Sound: on" });
+  soundBtn.addEventListener("click", () => { soundOn = !soundOn; soundBtn.textContent = "Sound: " + (soundOn ? "on" : "off"); });
+  const root = el("section", { class: "slide", style: "justify-content:flex-start;gap:10px" },
+    el("div", { class: "row", style: "justify-content:space-between" }, menuBtn(), soundBtn), game);
+
+  function overlay(card) {
+    game.querySelectorAll(".overlay").forEach(o => o.remove());
+    if (card) game.append(el("div", { class: "overlay" }, card));
+  }
+  function showStart() {
+    const go1 = el("button", { class: "btn", type: "button", text: "Start" });
+    go1.addEventListener("click", start);
+    overlay(el("div", { class: "card" },
+      el("h2", { text: "Tap game" }),
+      el("p", { text: "Tap a lane when a circle reaches the line. On a keyboard, use A, S and D." }),
+      el("p", { text: STATE.best ? "Best score: " + fmt(STATE.best) : "No score yet." }),
+      go1));
+  }
+
+  function tone(freq, dur, type, vol, when) {
+    if (!ac || !soundOn) return;
+    try {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, when);
+      g.gain.setValueAtTime(vol, when); g.gain.exponentialRampToValueAtTime(0.001, when + dur);
+      o.connect(g); g.connect(ac.destination); o.start(when); o.stop(when + dur + 0.02);
+    } catch (e) {}
+  }
+  function kick(when, strong) {
+    if (!ac || !soundOn) return;
+    try {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(150, when); o.frequency.exponentialRampToValueAtTime(45, when + 0.12);
+      g.gain.setValueAtTime(strong ? 0.5 : 0.3, when); g.gain.exponentialRampToValueAtTime(0.001, when + 0.18);
+      o.connect(g); g.connect(ac.destination); o.start(when); o.stop(when + 0.2);
+    } catch (e) {}
+  }
+  function flash(text) {
+    judge.textContent = text; judge.style.opacity = "1";
+    clearTimeout(judgeTimer);
+    judgeTimer = setTimeout(() => { judge.style.opacity = "0"; }, 380);
+  }
+  function hud() {
+    scoreEl.textContent = "Score " + fmt(score);
+    comboEl.textContent = combo > 1 ? "Combo x" + combo : "";
+  }
+
+  function start() {
+    overlay(null);
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.resume) ac.resume(); } catch (e) { ac = null; }
+    score = 0; combo = 0; hits = 0; perfects = 0; maxCombo = 0; effects = []; notes = []; nextBeat = 0;
+    startT = performance.now() + 1200;
+    let t = startT + BEAT * 2, last = -1;
+    for (let k = 0; k < TOTAL; k++) {
+      let lane;
+      do { lane = Math.floor(Math.random() * LANES); } while (lane === last && Math.random() < 0.6);
+      last = lane;
+      notes.push({ t, lane, done: false, missed: false });
+      t += [BEAT, BEAT, BEAT, BEAT / 2][Math.floor(Math.random() * 4)];
+    }
+    endT = t + 700;
+    state = "playing";
+    hud();
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(loop);
+  }
+
+  function hitLane(l) {
+    if (state !== "playing") return;
+    const now = performance.now();
+    let best = null, bd = 1e9;
+    notes.forEach(n => {
+      if (n.lane === l && !n.done && !n.missed) { const d = Math.abs(n.t - now); if (d < bd) { bd = d; best = n; } }
+    });
+    if (best && bd <= WINDOW) {
+      best.done = true; hits++; combo++; maxCombo = Math.max(maxCombo, combo);
+      const perfect = bd <= PERFECT;
+      if (perfect) perfects++;
+      score += (perfect ? 300 : 150) + Math.min(combo, 20) * 5;
+      flash(perfect ? "Perfect" : "Good");
+      tone(perfect ? 880 : 660, 0.09, "triangle", 0.18, ac ? ac.currentTime : 0);
+      effects.push({ lane: l, t: now, hit: true });
+    } else {
+      combo = 0; flash("Oops");
+      effects.push({ lane: l, t: now, hit: false });
+    }
+    hud();
+  }
+
+  function finish() {
+    state = "done";
+    const acc = Math.round(hits / TOTAL * 100);
+    const rank = acc >= 95 ? "S" : acc >= 85 ? "A" : acc >= 70 ? "B" : acc >= 50 ? "C" : "D";
+    const line = { S: "Insufferable.", A: "Respectable. Unfortunate.", B: "Fine.", C: "You blinked.", D: "That was a lot of nothing." }[rank];
+    const isBest = score > STATE.best;
+    if (isBest) { STATE.best = score; try { localStorage.setItem("wrapped-best", String(score)); } catch (e) {} }
+    const again = el("button", { class: "btn", type: "button", text: "Again" });
+    again.addEventListener("click", start);
+    overlay(el("div", { class: "card" },
+      el("p", { class: "big", style: "font-size:84px", text: rank }),
+      el("p", { text: fmt(score) + " points" + (isBest ? ". New best." : "") }),
+      el("p", { text: acc + "% hit. Longest combo " + maxCombo + "." }),
+      el("p", { text: line }),
+      again));
+  }
+
+  function draw(now) {
+    const dpr = window.devicePixelRatio || 1;
+    const cw = canvas.clientWidth, ch = canvas.clientHeight;
+    if (!cw || !ch) return;
+    if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) { canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr); }
+    const c = canvas.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, cw, ch);
+    const lw = cw / LANES, hy = ch * 0.8, r = Math.min(lw * 0.3, 28);
+    c.strokeStyle = "rgba(255,255,255,.14)"; c.lineWidth = 1;
+    for (let l = 1; l < LANES; l++) { c.beginPath(); c.moveTo(l * lw, 0); c.lineTo(l * lw, ch); c.stroke(); }
+    c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(0, hy); c.lineTo(cw, hy); c.stroke();
+    for (let l = 0; l < LANES; l++) {
+      const x = l * lw + lw / 2;
+      c.strokeStyle = COLORS[l]; c.lineWidth = 3; c.globalAlpha = 0.8;
+      c.beginPath(); c.arc(x, hy, r + 4, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
+      c.fillStyle = "rgba(255,255,255,.55)"; c.font = "700 14px sans-serif"; c.textAlign = "center";
+      c.fillText(KEYS[l], x, hy + r + 24);
+    }
+    if (state === "playing") {
+      notes.forEach(n => {
+        const ahead = n.t - now;
+        if (n.done || ahead > TRAVEL + 50) return;
+        const y = hy * (1 - ahead / TRAVEL);
+        if (y > ch + 40) return;
+        const x = n.lane * lw + lw / 2;
+        c.save();
+        if (n.missed) { c.fillStyle = "rgba(255,255,255,.22)"; }
+        else { c.fillStyle = COLORS[n.lane]; c.shadowColor = COLORS[n.lane]; c.shadowBlur = 18; }
+        c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+        c.restore();
+      });
+    }
+    effects = effects.filter(e => now - e.t < 320);
+    effects.forEach(e => {
+      const age = (now - e.t) / 320, x = e.lane * lw + lw / 2;
+      c.strokeStyle = e.hit ? COLORS[e.lane] : "rgba(255,255,255,.6)";
+      c.globalAlpha = 1 - age; c.lineWidth = 3;
+      c.beginPath(); c.arc(x, hy, r + 6 + age * 34, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
+    });
+  }
+
+  function loop() {
+    const now = performance.now();
+    if (ac && soundOn) {
+      while (startT + nextBeat * BEAT < now + 120) {
+        const when = ac.currentTime + Math.max(0, (startT + nextBeat * BEAT - now) / 1000);
+        kick(when, nextBeat % 2 === 0);
+        nextBeat++;
+      }
+    }
+    notes.forEach(n => {
+      if (!n.done && !n.missed && now - n.t > WINDOW) { n.missed = true; combo = 0; flash("Miss"); hud(); }
+    });
+    draw(now);
+    if (now > endT) { finish(); return; }
+    raf = requestAnimationFrame(loop);
+  }
+
+  canvas.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    hitLane(Math.min(LANES - 1, Math.max(0, Math.floor((e.clientX - rect.left) / (rect.width / LANES)))));
+  });
+  const keyMap = { a: 0, s: 1, d: 2, ArrowLeft: 0, ArrowDown: 1, ArrowRight: 2 };
+  const onKey = e => {
+    if (state !== "playing" || e.repeat) return;
+    const l = keyMap[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+    if (l != null) { e.preventDefault(); hitLane(l); }
+  };
+  document.addEventListener("keydown", onKey);
+  cleanup = () => {
+    document.removeEventListener("keydown", onKey);
+    cancelAnimationFrame(raf);
+    state = "idle";
+    if (ac && ac.close) { try { ac.close(); } catch (e) {} }
+  };
+  showStart();
+  setTimeout(() => draw(performance.now()), 0);
+  return root;
+}
+
+/* ---------- mood wheel ---------- */
+function wheel() {
+  const S = WRAPPED.songs, F = WRAPPED.firstSong;
+  const MOODS = [
+    { label: "3AM", full: "3am, can't sleep", song: S[0] },
+    { label: "DRIVING", full: "Windows down, nowhere to be", song: S[1] },
+    { label: "SOFT", full: "Soft and a little in love", song: S[2] },
+    { label: "COOL", full: "Pretending to be cool", song: S[3] },
+    { label: "RAGE", full: "Absolute rage", song: S[4] },
+    { label: "RESET", full: "Fresh start", song: { title: F.title, artist: F.artist } }
+  ];
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "-100 -100 200 200");
+  svg.setAttribute("class", "wheel");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Mood wheel");
+  const pt = (a, r) => { const t = a * Math.PI / 180; return [(r * Math.sin(t)).toFixed(2), (-r * Math.cos(t)).toFixed(2)]; };
+  MOODS.forEach((m, i) => {
+    const [x0, y0] = pt(i * 60, 98), [x1, y1] = pt((i + 1) * 60, 98);
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M0 0 L" + x0 + " " + y0 + " A98 98 0 0 1 " + x1 + " " + y1 + " Z");
+    p.setAttribute("class", "seg" + i);
+    svg.append(p);
+    const tx = document.createElementNS(NS, "text");
+    tx.setAttribute("text-anchor", "middle");
+    tx.setAttribute("transform", "rotate(" + (i * 60 + 30) + ") translate(0 -66)");
+    tx.textContent = m.label;
+    svg.append(tx);
+  });
+  const hubDot = document.createElementNS(NS, "circle");
+  hubDot.setAttribute("r", "9"); hubDot.setAttribute("fill", "#14110e"); hubDot.setAttribute("stroke", "#f6f2ea"); hubDot.setAttribute("stroke-width", "2");
+  svg.append(hubDot);
+
+  const result = el("div", { class: "card tilt-l" }, el("p", { text: "Spin the wheel. Whatever mood it lands on, that's the song." }));
+  const spin = el("button", { class: "btn", type: "button", text: "Spin" });
+  let rot = 0, spinning = false, doneTimer = 0;
+  function land() {
+    spinning = false; spin.disabled = false; spin.textContent = "Spin again";
+    const theta = (360 - (rot % 360)) % 360;
+    const m = MOODS[Math.floor(theta / 60) % MOODS.length];
+    result.replaceChildren(
+      el("p", { class: "kicker", text: m.full }),
+      el("h2", { text: m.song.title }),
+      el("p", { text: m.song.artist }),
+      el("div", { class: "row", style: "margin-top:10px" },
+        el("a", { class: "btn small green", href: spotifyLink(m.song), target: "_blank", rel: "noopener noreferrer", text: "Open in Spotify" })));
+  }
+  spin.addEventListener("click", () => {
+    if (spinning) return;
+    spinning = true; spin.disabled = true;
+    rot += 1440 + Math.floor(Math.random() * 360);
+    svg.style.transform = "rotate(" + rot + "deg)";
+    clearTimeout(doneTimer);
+    doneTimer = setTimeout(land, reduceMotion ? 50 : 3700);
+  });
+  cleanup = () => clearTimeout(doneTimer);
+  return el("section", { class: "slide", style: "justify-content:flex-start" },
+    menuBtn(),
+    el("p", { class: "kicker", text: "Mood wheel" }),
+    el("div", { class: "wheel-wrap" }, el("div", { class: "pointer", "aria-hidden": "true" }), svg),
+    el("div", { class: "row", style: "justify-content:center" }, spin),
+    result);
+}
+
+/* ---------- taste match ---------- */
+function match() {
+  const mine = WRAPPED.genres;
+  const extra = ["Afrobeats", "Amapiano", "Hip hop", "R&B", "Indie", "Alt rock", "K-pop", "Gospel", "Jazz", "Metal", "House", "Country"];
+  const all = shuffle(mine.concat(extra));
+  const picks = new Set();
+  const root = el("section", { class: "slide", style: "justify-content:flex-start" });
+  function ask() {
+    const checkBtn = el("button", { class: "btn", type: "button", text: "Check match", disabled: "" });
+    const wrap = el("div", { class: "pills" });
+    all.forEach(g => {
+      const t = el("button", { class: "tog", type: "button", "aria-pressed": String(picks.has(g)), text: g });
+      t.addEventListener("click", () => {
+        if (picks.has(g)) picks.delete(g); else picks.add(g);
+        t.setAttribute("aria-pressed", String(picks.has(g)));
+        checkBtn.disabled = picks.size === 0;
+      });
+      wrap.append(t);
+    });
+    checkBtn.disabled = picks.size === 0;
+    checkBtn.addEventListener("click", result);
+    root.replaceChildren(menuBtn(),
+      el("p", { class: "kicker", text: "Taste match" }),
+      el("h2", { text: "What do you listen to?" }),
+      el("p", { text: "Pick every genre you actually play." }),
+      wrap, el("div", { class: "row" }, checkBtn));
+  }
+  function result() {
+    const n = picks.size;
+    const shared = mine.filter(g => picks.has(g));
+    const pct = Math.round(200 * shared.length / (mine.length + n));
+    STATE.match = { pct, shared };
+    const verdict = pct === 0 ? "Nothing in common. We'll make it work." : pct < 30 ? "Same planet, different rooms." : pct < 60 ? "Decent. We could share an aux cord." : "Concerning how alike we are.";
+    const bar = el("b");
+    const meter = el("div", { class: "meter", role: "img", "aria-label": pct + " percent match" }, bar);
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = pct + "%"; }));
+    const pills = el("div", { class: "pills" });
+    shared.forEach(g => pills.append(el("span", { class: "pill", text: g })));
+    const again = el("button", { class: "btn small white", type: "button", text: "Change picks" });
+    again.addEventListener("click", ask);
+    const toCard = el("button", { class: "btn small", type: "button", text: "Make my card" });
+    toCard.addEventListener("click", () => openScreen("card"));
+    root.replaceChildren(menuBtn(),
+      el("p", { class: "kicker", text: visitor + " + " + WRAPPED.owner }),
+      el("p", { class: "big", text: pct + "%" }),
+      meter,
+      el("p", { text: verdict }),
+      shared.length ? pills : el("p", { text: "No shared genres." }),
+      el("div", { class: "row" }, again, toCard));
+  }
+  ask();
+  return root;
+}
+
+/* ---------- share card ---------- */
+function cardScreen() {
+  const canvas = el("canvas", { class: "cardcv", "aria-label": "Your card" });
+  const msg = el("p", { class: "hint", role: "status" });
+  const fileName = "wrapped-" + (visitor.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "card") + ".png";
+
+  function rr(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+  function glow(c, x, y, r, col) {
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, col + "e6"); g.addColorStop(1, col + "00");
+    c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  async function paint() {
+    const W = 1080, H = 1350;
+    canvas.width = W; canvas.height = H;
+    try { await Promise.all([document.fonts.load("120px Anton"), document.fonts.load("700 36px 'Courier Prime'")]); } catch (e) {}
+    const c = canvas.getContext("2d");
+    c.fillStyle = "#0d0b12"; c.fillRect(0, 0, W, H);
+    glow(c, 80, 60, 560, "#2fe6ff"); glow(c, 1020, 40, 520, "#c6ff3a"); glow(c, 100, 1320, 600, "#ff3d8b"); glow(c, 1000, 1330, 620, "#7c52ff");
+    c.fillStyle = "rgba(14,10,22,.62)"; rr(c, 70, 170, W - 140, H - 340, 36); c.fill();
+    c.strokeStyle = "rgba(255,255,255,.3)"; c.lineWidth = 2; rr(c, 70, 170, W - 140, H - 340, 36); c.stroke();
+    c.fillStyle = "#f6f2ea"; c.textAlign = "left";
+    c.font = "700 34px 'Courier Prime', monospace";
+    c.fillText((WRAPPED.owner + " / wrapped " + WRAPPED.year).toUpperCase(), 70, 120);
+    const name = (visitor || "You").toUpperCase();
+    let size = 150;
+    c.font = size + "px Anton, Impact, sans-serif";
+    while (c.measureText(name).width > W - 220 && size > 50) { size -= 6; c.font = size + "px Anton, Impact, sans-serif"; }
+    c.fillText(name, 120, 360);
+    c.font = "80px Anton, Impact, sans-serif";
+    c.fillText("X " + WRAPPED.owner.toUpperCase(), 120, 450);
+    if (STATE.match) {
+      c.font = "260px Anton, Impact, sans-serif"; c.fillText(STATE.match.pct + "%", 120, 720);
+      c.font = "700 40px 'Courier Prime', monospace"; c.fillText("TASTE MATCH", 120, 785);
+    } else {
+      c.font = "700 40px 'Courier Prime', monospace"; c.fillText("TASTE MATCH: NOT CHECKED YET", 120, 640);
+    }
+    c.font = "700 40px 'Courier Prime', monospace";
+    c.fillText(STATE.quiz != null ? "QUIZ: " + STATE.quiz + "/5" : "QUIZ: NOT TAKEN", 120, 880);
+    c.fillText("MY #1 SONG", 120, 1000);
+    c.font = "72px Anton, Impact, sans-serif";
+    c.fillText((WRAPPED.songs[0].title).toUpperCase(), 120, 1080);
+    c.font = "700 36px 'Courier Prime', monospace";
+    c.fillText(WRAPPED.songs[0].artist, 120, 1130);
+  }
+
+  const save = el("button", { class: "btn small", type: "button", text: "Save image" });
+  save.addEventListener("click", () => {
+    canvas.toBlob(b => {
+      if (!b) { msg.textContent = "Couldn't make the image. Take a screenshot instead."; return; }
+      try {
+        const u = URL.createObjectURL(b);
+        const a = document.createElement("a");
+        a.href = u; a.download = fileName; document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 2000);
+        msg.textContent = "Saved. If nothing happened, press and hold the card, or take a screenshot.";
+      } catch (e) { msg.textContent = "Couldn't save here. Press and hold the card, or take a screenshot."; }
+    }, "image/png");
+  });
+  const share = el("button", { class: "btn small green", type: "button", text: "Share" });
+  share.addEventListener("click", () => {
+    canvas.toBlob(async b => {
+      try {
+        const f = new File([b], fileName, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: "My taste match with " + WRAPPED.owner }); }
+        else { msg.textContent = "Sharing isn't available here. Use Save image or take a screenshot."; }
+      } catch (e) { msg.textContent = "Sharing was cancelled or isn't available. Use Save image instead."; }
+    }, "image/png");
+  });
+  paint();
+  return el("section", { class: "slide", style: "justify-content:flex-start;gap:12px" },
+    menuBtn(),
+    el("p", { class: "kicker", text: "Your card, " + visitor }),
+    canvas,
+    el("div", { class: "row" }, save, share),
+    msg,
+    el("p", { text: (STATE.match && STATE.quiz != null) ? "Post it somewhere." : "Do the quiz and the taste match first for a fuller card." }));
+}
+
+/* ---------- registries ---------- */
 const SLIDES = [
   { build: welcome, tone: "pink" },
   { build: hello, tone: "butter" },
   { build: minutes, tone: "lilac" },
-  { build: artist, tone: "mint" },
-  { build: songs, tone: "sky" },
-  { build: genres, tone: "peach" },
-  { build: vibe, tone: "pink" },
-  { build: save, tone: "butter" }
+  { build: loser, tone: "mint" },
+  { build: artists, tone: "sky" },
+  { build: songs, tone: "peach" },
+  { build: genres, tone: "pink" },
+  { build: age, tone: "butter" },
+  { build: details, tone: "lilac" },
+  { build: mixtape, tone: "mint" },
+  { build: hub, tone: "sky" },
+  { build: save, tone: "peach" }
 ];
+const HUB_INDEX = SLIDES.findIndex(s => s.build === hub);
+const SCREENS = {
+  quiz: { build: quiz, tone: "butter" },
+  tap: { build: tapGame, tone: "lilac" },
+  wheel: { build: wheel, tone: "mint" },
+  match: { build: match, tone: "peach" },
+  card: { build: cardScreen, tone: "sky" }
+};
 
 /* ---------- theme picker ---------- */
 const LOOKS = [["grunge", "Grunge"], ["sticker", "Sticker"], ["dusk", "Dusk"]];
@@ -471,23 +1206,34 @@ function go(n) {
   if (n < 0 || n >= SLIDES.length) return;
   if (n > 0 && !visitor) n = 0;
   idx = n;
+  screenName = null;
+  render();
+}
+function openScreen(name) {
+  if (!visitor) { go(0); return; }
+  screenName = name;
   render();
 }
 function render() {
-  const s = SLIDES[idx];
-  app.dataset.tone = s.tone;
-  stage.replaceChildren(s.build());
+  if (cleanup) { const c = cleanup; cleanup = null; c(); }
+  toastEl.classList.remove("show");
+  const inSlide = !screenName;
+  const def = inSlide ? SLIDES[idx] : SCREENS[screenName];
+  app.dataset.tone = def.tone;
+  stage.replaceChildren(def.build());
   if (WRAPPED.isSample) stage.append(el("span", { class: "sample-tag", text: "placeholder data" }));
   progress.replaceChildren(...SLIDES.slice(1).map((_, i) => el("i", { class: i + 1 < idx ? "done" : i + 1 === idx ? "now" : "" })));
-  progress.style.visibility = idx === 0 ? "hidden" : "visible";
-  nav.hidden = idx === 0;
+  progress.style.visibility = inSlide && idx > 0 ? "visible" : "hidden";
+  nav.hidden = !inSlide || idx === 0;
   count.textContent = idx + " / " + (SLIDES.length - 1);
   document.getElementById("back").style.visibility = idx <= 1 ? "hidden" : "visible";
   document.getElementById("next").style.visibility = idx === SLIDES.length - 1 ? "hidden" : "visible";
 }
 
 stage.addEventListener("click", e => {
-  if (idx === 0) return;
+  const egg = e.target.closest("[data-egg]");
+  if (egg && EGGS[egg.dataset.egg]) { EGGS[egg.dataset.egg](egg); return; }
+  if (idx === 0 || screenName) return;
   if (e.target.closest("a, button, input, label")) return;
   const r = stage.getBoundingClientRect();
   go(e.clientX - r.left < r.width * 0.3 ? idx - 1 : idx + 1);
@@ -495,7 +1241,7 @@ stage.addEventListener("click", e => {
 document.getElementById("next").addEventListener("click", () => go(idx + 1));
 document.getElementById("back").addEventListener("click", () => go(idx - 1));
 document.addEventListener("keydown", e => {
-  if (idx === 0 || e.target.closest("input")) return;
+  if (idx === 0 || screenName || e.target.closest("input")) return;
   if (e.key === "ArrowRight") go(idx + 1);
   if (e.key === "ArrowLeft") go(idx - 1);
 });
